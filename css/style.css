@@ -112,3 +112,8 @@ body {
 .calc .equation { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 17px; margin: -6px 0 14px; color: #333; }
 .calc .mode { display: flex; gap: 18px; margin: 0 0 10px; font-size: 15px; }
 .calc .mode label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+/* ---------- Calculator index ---------- */
+.calc-index ul { margin: 0 0 8px; padding-left: 20px; line-height: 1.8; }
+.calc-index a { color: #222; }
+.calc { scroll-margin-top: 12px; }
