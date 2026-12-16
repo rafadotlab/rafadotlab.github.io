@@ -197,3 +197,5 @@ a:hover { color: #cc0000; }
 .logo:visited, .logo:hover { color: #fff; }
 .menu a:visited { color: #000; }
 .menu a:hover { color: #000; }
+.calc-index a { color: #0000cc; }
+.calc-index a:visited { color: #663399; }
