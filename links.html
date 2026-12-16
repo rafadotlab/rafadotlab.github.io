@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Useful links | My site</title>
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="topo">
+  <header class="site-header">
     <a class="logo" href="index.html">My site</a>
   </header>
 
   <!-- MENU: the same block on every page.
        To create a new page: copy an .html file, add its link
-       here on EVERY page, and put class="ativo" on the current page's link. -->
+       here on EVERY page, and put class="active" on the current page's link. -->
   <nav class="menu">
     <ul>
       <li><a href="index.html">Home</a></li>
@@ -23,21 +23,21 @@
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li class="submenu">
-        <button type="button">Resources <span class="seta">&#9660;</span></button>
+        <button type="button">Resources <span class="arrow">&#9660;</span></button>
         <ul>
           <li><a href="tools.html">Tools</a></li>
-          <li><a href="links.html" class="ativo">Useful links</a></li>
+          <li><a href="links.html" class="active">Useful links</a></li>
         </ul>
       </li>
     </ul>
   </nav>
 
-  <main class="conteudo">
+  <main class="content">
     <h1>Useful links</h1>
     <p>Sites and references I recommend.</p>
   </main>
 
-  <footer class="rodape">
+  <footer class="footer">
     <p>Made by me &middot; hosted on GitHub Pages</p>
     <!-- Visit counter from the free hits.sh service: adds one for every page view, across all pages.
          To change the color, replace "555555" (a hex color, without the #). -->

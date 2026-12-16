@@ -13,7 +13,7 @@ body {
 }
 
 /* ---------- Site name, above the menu ---------- */
-.topo { text-align: center; padding: 24px 16px 8px; }
+.site-header { text-align: center; padding: 24px 16px 8px; }
 .logo { font-size: 24px; font-weight: 600; color: #222; text-decoration: none; }
 
 /* ---------- Navigation menu ---------- */
@@ -49,9 +49,9 @@ body {
 .menu button:hover { color: #0066cc; }
 
 /* highlights the page the visitor is on */
-.menu a.ativo { font-weight: 600; box-shadow: inset 0 -2px 0 #222; }
+.menu a.active { font-weight: 600; box-shadow: inset 0 -2px 0 #222; }
 
-.seta { font-size: 10px; margin-left: 4px; }
+.arrow { font-size: 10px; margin-left: 4px; }
 
 /* ---------- Submenu (the "Resources ▼") ---------- */
 .submenu ul {
@@ -74,13 +74,13 @@ body {
 
 .submenu ul a { padding: 8px 16px; }
 .submenu ul a:hover { background: #f5f5f5; }
-.submenu ul a.ativo { box-shadow: none; background: #f0f0f0; }
+.submenu ul a.active { box-shadow: none; background: #f0f0f0; }
 
 /* ---------- Page content ---------- */
-.conteudo { max-width: 800px; margin: 0 auto; padding: 32px 16px; }
+.content { max-width: 800px; margin: 0 auto; padding: 32px 16px; }
 
 /* ---------- Footer ---------- */
-.rodape {
+.footer {
   text-align: center;
   font-size: 13px;
   color: #888;
