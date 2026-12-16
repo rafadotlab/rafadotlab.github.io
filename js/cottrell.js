@@ -45,8 +45,10 @@
   let computed = null; // the field the calculator filled in
 
   // unit conversion: value shown in the box <-> internal unit
-  const toBase = (name, v) => (f[name + "_unit"] ? v * Number(f[name + "_unit"].value) : v);
-  const fromBase = (name, v) => (f[name + "_unit"] ? v / Number(f[name + "_unit"].value) : v);
+  // unit: the value of the unit <select> (the factor to the internal unit)
+  const unitOf = (name) => (f[name + "_unit"] ? f[name + "_unit"].value : null);
+  const toBase = (name, v, unit = unitOf(name)) => (unit ? v * Number(unit) : v);
+  const fromBase = (name, v, unit = unitOf(name)) => (unit ? v / Number(unit) : v);
   const read = (name) => parseFloat(String(f[name].value).replace(",", "."));
   const clean = (v) => Number(v.toPrecision(6));
 
@@ -101,8 +103,20 @@
       if (name === computed) setComputed(null); // typing in it makes it an input value
       update();
     });
-    // changing a unit: the calculated field is converted, a typed field keeps its number
-    if (f[name + "_unit"]) f[name + "_unit"].addEventListener("change", update);
+    // changing a unit converts the value (e.g. 10 mM -> 0.01 M), like the other calculators;
+    // the calculated field is then shown again in the new unit by update()
+    const unit = f[name + "_unit"];
+    if (unit) {
+      unit.dataset.previous = unit.value;
+      unit.addEventListener("change", () => {
+        const v = read(name);
+        if (name !== computed && f[name].value !== "" && Number.isFinite(v)) {
+          f[name].value = Number(fromBase(name, toBase(name, v, unit.dataset.previous)).toPrecision(10));
+        }
+        unit.dataset.previous = unit.value;
+        update();
+      });
+    }
   }
   form.addEventListener("submit", (e) => e.preventDefault());
 })();
