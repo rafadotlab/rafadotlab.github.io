@@ -120,3 +120,74 @@ body {
 .calc { scroll-margin-top: 12px; }
 #calc-back { margin: -8px 0 0; font-size: 14px; }
 #calc-back a { color: #555; }
+
+/* =========================================================
+   EARLY-2000s THEME: everything below overrides the styles above.
+   Sidebar menu of classic Windows-style buttons, grey panels
+   with green title bars, checkered green background.
+   Delete this whole block to go back to the plain look.
+   ========================================================= */
+body {
+  font-family: Verdana, Tahoma, Geneva, sans-serif;
+  font-size: 13px;
+  background: #d2e5cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%23d2e5cc'/%3E%3Crect width='4' height='4' fill='%23c5dcbe'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23c5dcbe'/%3E%3C/svg%3E");
+  max-width: 820px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: 172px 1fr;
+  border: 2px solid #2c4a26;
+  box-shadow: 4px 4px 0 rgba(44,74,38,.35);
+}
+.site-header, .footer { grid-column: 1 / -1; }
+
+/* header: green gradient bar (A) */
+.site-header {
+  background: linear-gradient(#5a9a44, #2f6b22);
+  border-bottom: 2px solid #2c4a26;
+  padding: 18px 16px 14px; text-align: left;
+}
+.logo { color: #fff; font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 26px; font-weight: bold;
+        text-shadow: 2px 2px 0 #173d10; letter-spacing: 1px; }
+.logo::after { content: " :: ideas & projects"; font-size: 12px; font-weight: normal; color: #dcf2d2; text-shadow: none; }
+
+/* sidebar (B) made of classic grey bevelled buttons (A) */
+.menu { background: #d4d0c8; border-bottom: none; border-right: 2px solid #2c4a26; padding: 0 8px 12px; }
+.menu::before { content: "Navigation"; display: block; margin: 0 -8px 8px; padding: 3px 8px;
+                font-size: 11px; font-weight: bold; color: #fff;
+                background: linear-gradient(90deg, #1d5214, #a9d897); }
+.menu > ul { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; }
+.menu a {
+  padding: 4px 10px; font-size: 12px; color: #000;
+  background: #ece9d8; border: 2px outset #fff;
+}
+.menu a:hover { color: #000; background: #fff8c4; }
+.menu a.active { font-weight: bold; box-shadow: none; border-style: inset; background: #fff; }
+
+/* content */
+.content { background: #fff; max-width: none; margin: 0; padding: 18px 22px; }
+h1 { font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 22px; color: #2f6b22; margin-top: 0;
+     border-bottom: 2px dotted #5a9a44; padding-bottom: 4px; }
+h2 { font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 17px; }
+a { color: #0000cc; }
+a:visited { color: #663399; }
+a:hover { color: #cc0000; }
+
+/* calculators: grey "windows" with a green title bar (A) */
+.calc { border: 2px solid #2c4a26; border-radius: 0; padding: 0 14px 12px; background: #f4f4f0; }
+.calc h2 { margin: 0 -14px 10px; padding: 4px 10px; color: #fff; font-size: 14px;
+           background: linear-gradient(90deg, #1d5214, #a9d897); }
+.calc fieldset { border: 2px groove #ddd; border-radius: 0; }
+.calc input, .calc select { border: 2px inset #ddd; border-radius: 0; font-size: 12px; background: #fff; }
+.calc input.computed { background: #ffffcc; }
+.field-output { border-radius: 0; background: #ffffcc; border: 1px solid #cc9; }
+.calc-index ul { list-style: square; }
+
+/* footer: grey bar (A) */
+.footer { border-top: 2px solid #2c4a26; margin-top: 0; background: #d4d0c8; color: #333; font-size: 11px; padding: 10px; }
+
+/* small screens: menu goes back on top, buttons side by side */
+@media (max-width: 600px) {
+  body { display: block; margin: 0; }
+  .menu { border-right: none; border-bottom: 2px solid #2c4a26; }
+  .menu > ul { flex-direction: row; flex-wrap: wrap; }
+}
