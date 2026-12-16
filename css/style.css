@@ -109,3 +109,4 @@ body {
 .warn { color: #c62828; }
 .calc .row[hidden] { display: none; }
 .calc select.unit { width: auto; padding: 4px; }
+.calc .hint { color: #666; font-size: 14px; margin: -8px 0 12px; }

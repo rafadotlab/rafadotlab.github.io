@@ -95,6 +95,35 @@
       </form>
 
     </section>
+
+    <!-- CIRCLE: logic in js/circle.js -->
+    <section class="calc" id="circle">
+      <h2>Area of a circle</h2>
+      <p class="hint">Fill in any one value; the others are calculated.</p>
+      <form id="circle-form" autocomplete="off">
+          <div class="row">
+            <label for="ci-radius">Radius (r)</label>
+            <input id="ci-radius" name="radius" type="number" step="any" min="0" class="field-input">
+            <select name="radius_unit" class="unit" aria-label="Radius unit"><option value="1e-9">nm</option><option value="1e-6">µm</option><option value="0.001">mm</option><option value="0.01" selected>cm</option><option value="1">m</option><option value="1000">km</option><option value="0.0254">in</option><option value="0.3048">ft</option></select>
+          </div>
+          <div class="row">
+            <label for="ci-diameter">Diameter (d)</label>
+            <input id="ci-diameter" name="diameter" type="number" step="any" min="0" class="field-input">
+            <select name="diameter_unit" class="unit" aria-label="Diameter unit"><option value="1e-9">nm</option><option value="1e-6">µm</option><option value="0.001">mm</option><option value="0.01" selected>cm</option><option value="1">m</option><option value="1000">km</option><option value="0.0254">in</option><option value="0.3048">ft</option></select>
+          </div>
+          <div class="row">
+            <label for="ci-circumference">Circumference (C)</label>
+            <input id="ci-circumference" name="circumference" type="number" step="any" min="0" class="field-input">
+            <select name="circumference_unit" class="unit" aria-label="Circumference unit"><option value="1e-9">nm</option><option value="1e-6">µm</option><option value="0.001">mm</option><option value="0.01" selected>cm</option><option value="1">m</option><option value="1000">km</option><option value="0.0254">in</option><option value="0.3048">ft</option></select>
+          </div>
+          <div class="row">
+            <label for="ci-area">Area (A)</label>
+            <input id="ci-area" name="area" type="number" step="any" min="0" class="field-input">
+            <select name="area_unit" class="unit" aria-label="Area unit"><option value="1e-18">nm²</option><option value="1e-12">µm²</option><option value="1e-6">mm²</option><option value="1e-4" selected>cm²</option><option value="1">m²</option><option value="1e6">km²</option><option value="0.00064516">in²</option><option value="0.09290304">ft²</option></select>
+          </div>
+        <p class="error" id="circle-error" role="alert"></p>
+      </form>
+    </section>
   </main>
 
   <footer class="footer">
@@ -103,6 +132,7 @@
 
   <script src="js/reagents.js"></script>
   <script src="js/solutions.js"></script>
+  <script src="js/circle.js"></script>
 
 </body>
 </html>
