@@ -177,6 +177,53 @@
         <p class="error" id="rs-error" role="alert"></p>
       </form>
     </section>
+
+    <!-- COTTRELL: logic in js/cottrell.js -->
+    <section class="calc" id="cottrell">
+      <h2>Cottrell equation</h2>
+      <p class="equation" id="ct-equation">i = n F A C<sup>0</sup> √D<sub>0</sub> ÷ √(π t)</p>
+      <form id="ct-form" autocomplete="off">
+          <div class="mode" role="radiogroup" aria-label="Mode">
+            <label><input type="radio" name="mode" value="single" checked> <span>Single point</span></label>
+            <label><input type="radio" name="mode" value="slope"> <span>Slope (i vs t<sup>−½</sup>)</span></label>
+          </div>
+          <div class="row">
+            <label for="ct-area">Electrode geometric area (A)</label>
+            <input id="ct-area" name="area" type="number" step="any" min="0" class="field-input">
+            <select name="area_unit" class="unit" aria-label="Area unit"><option value="0.01">mm²</option><option value="1" selected>cm²</option><option value="10000">m²</option></select>
+          </div>
+          <div class="row">
+            <label for="ct-concentration">Concentration (C⁰)</label>
+            <input id="ct-concentration" name="concentration" type="number" step="any" min="0" class="field-input">
+            <select name="concentration_unit" class="unit" aria-label="Concentration unit"><option value="1e-3">M</option><option value="1e-6" selected>mM</option><option value="1e-9">µM</option></select>
+          </div>
+          <div class="row">
+            <label for="ct-electrons">Electrons involved (n)</label>
+            <input id="ct-electrons" name="electrons" type="number" step="any" min="0" class="field-input" value="1">
+          </div>
+          <div class="row">
+            <label for="ct-diffusion">Diffusion coefficient (D₀)</label>
+            <input id="ct-diffusion" name="diffusion" type="number" step="any" min="0" class="field-input">
+            <select name="diffusion_unit" class="unit" aria-label="Diffusion coefficient unit"><option value="1" selected>cm²/s</option><option value="10000">m²/s</option><option value="1e-8">µm²/s</option></select>
+          </div>
+          <div class="row">
+            <label for="ct-time">Time (t)</label>
+            <input id="ct-time" name="time" type="number" step="any" min="0" class="field-input">
+            <select name="time_unit" class="unit" aria-label="Time unit"><option value="1" selected>s</option><option value="0.001">ms</option></select>
+          </div>
+          <div class="row">
+            <label for="ct-current">Current (i)</label>
+            <input id="ct-current" name="current" type="number" step="any" min="0" class="field-input">
+            <select name="current_unit" class="unit" aria-label="Current unit"><option value="1">A</option><option value="0.001">mA</option><option value="1e-6" selected>µA</option><option value="1e-9">nA</option></select>
+          </div>
+          <div class="row" hidden>
+            <label for="ct-slope">Slope (i vs t<sup>−½</sup>)</label>
+            <input id="ct-slope" name="slope" type="number" step="any" min="0" class="field-input">
+            <select name="slope_unit" class="unit" aria-label="Slope unit"><option value="1">A·s½</option><option value="0.001">mA·s½</option><option value="1e-6" selected>µA·s½</option><option value="1e-9">nA·s½</option></select>
+          </div>
+        <p class="error" id="ct-error" role="alert"></p>
+      </form>
+    </section>
   </main>
 
   <footer class="footer">
@@ -187,6 +234,7 @@
   <script src="js/solutions.js"></script>
   <script src="js/circle.js"></script>
   <script src="js/randles-sevcik.js"></script>
+  <script src="js/cottrell.js"></script>
 
 </body>
 </html>
