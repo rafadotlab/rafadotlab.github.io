@@ -28,11 +28,84 @@
   <main class="content">
     <h1>Calculators</h1>
     <p>Formula calculators.</p>
+
+    <!-- SOLUTION PREPARATION: logic in js/solutions.js, reagent list in js/reagents.js -->
+    <section class="calc" id="solution-preparation">
+      <h2>Solution preparation</h2>
+      <p class="legend"><span class="field-input">input</span> <span class="field-output">result</span></p>
+
+      <form id="solution-form" autocomplete="off">
+        <fieldset>
+          <legend>1. Reagent</legend>
+          <div class="row">
+            <label for="sp-reagent">Compound</label>
+            <select id="sp-reagent" name="reagent" class="field-input"></select>
+          </div>
+          <div class="row" id="custom-name-row" hidden>
+            <label for="sp-name">Name</label>
+            <input id="sp-name" name="custom_name" class="field-input" placeholder="e.g. NaCl">
+          </div>
+          <p class="formula" id="reagent-formula"></p>
+          <div class="row">
+            <label for="sp-mm">Molar mass (g/mol)</label>
+            <input id="sp-mm" name="molar_mass" type="number" step="any" min="0" class="field-input">
+          </div>
+          <div class="row">
+            <label for="sp-purity">Purity (%)</label>
+            <input id="sp-purity" name="purity" type="number" step="any" min="0" max="100" value="100" class="field-input">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Prepare</legend>
+          <div class="row">
+            <label for="sp-conc">Expected concentration (mM)</label>
+            <input id="sp-conc" name="concentration" type="number" step="any" min="0" class="field-input">
+          </div>
+          <div class="row">
+            <label for="sp-vol">Final volume (mL)</label>
+            <input id="sp-vol" name="volume" type="number" step="any" min="0" class="field-input">
+          </div>
+          <div class="row">
+            <span class="label">Required mass (mg)</span>
+            <span class="field-output"><output id="required-mass">–</output></span>
+            <small id="required-mass-g"></small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Check</legend>
+          <div class="row">
+            <label for="sp-mass">Weighed mass (mg)</label>
+            <input id="sp-mass" name="weighed_mass" type="number" step="any" min="0" class="field-input">
+          </div>
+          <div class="row">
+            <span class="label">Real concentration (mM)</span>
+            <span class="field-output"><output id="real-concentration">–</output></span>
+          </div>
+          <div class="row">
+            <span class="label">Deviation from expected</span>
+            <span class="field-output"><output id="deviation">–</output></span>
+          </div>
+        </fieldset>
+        <p class="error" id="solution-error" role="alert"></p>
+      </form>
+
+      <details>
+        <summary>Formulas</summary>
+        <p>Required mass (mg) = C (mM) × V (mL) × M (g/mol) ÷ 1000 ÷ (purity ÷ 100)</p>
+        <p>Real concentration (mM) = m (mg) × (purity ÷ 100) × 1000 ÷ M (g/mol) ÷ V (mL)</p>
+        <p>M is the molar mass of the form you weigh, including water of hydration.</p>
+      </details>
+    </section>
   </main>
 
   <footer class="footer">
     <p>Made by me &middot; hosted on GitHub Pages</p>
   </footer>
+
+  <script src="js/reagents.js"></script>
+  <script src="js/solutions.js"></script>
 
 </body>
 </html>
