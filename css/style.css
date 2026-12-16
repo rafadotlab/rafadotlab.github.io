@@ -148,7 +148,7 @@ body {
 }
 .logo { color: #fff; font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 26px; font-weight: bold;
         text-shadow: 2px 2px 0 #173d10; letter-spacing: 1px; }
-.logo::after { content: " :: ideas & projects"; font-size: 12px; font-weight: normal; color: #dcf2d2; text-shadow: none; }
+.logo::after { content: " :: calculators, tools & side projects"; font-size: 12px; font-weight: normal; color: #dcf2d2; text-shadow: none; }
 
 /* sidebar (B) made of classic grey bevelled buttons (A) */
 .menu { background: #d4d0c8; border-bottom: none; border-right: 2px solid #2c4a26; padding: 0 8px 12px; }
