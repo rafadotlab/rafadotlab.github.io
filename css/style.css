@@ -254,3 +254,6 @@ body { grid-template-columns: 172px minmax(0, 1fr); }
   .calc .row > label, .calc .row > .label { grid-column: 1 / -1; }
   .calc .row-compound select, .calc .row-compound .formula { grid-column: 1 / -1; grid-row: auto; }
 }
+
+/* open calculator: bold in the list */
+.calc-index a[aria-current="page"] { color: #000; font-weight: 700; text-decoration: none; }
