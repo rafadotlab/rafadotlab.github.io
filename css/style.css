@@ -191,3 +191,9 @@ a:hover { color: #cc0000; }
   .menu { border-right: none; border-bottom: 2px solid #2c4a26; }
   .menu > ul { flex-direction: row; flex-wrap: wrap; }
 }
+
+/* site name and menu buttons keep their colors after being visited or hovered
+   (otherwise the a:visited / a:hover link colors above would apply to them) */
+.logo:visited, .logo:hover { color: #fff; }
+.menu a:visited { color: #000; }
+.menu a:hover { color: #000; }
