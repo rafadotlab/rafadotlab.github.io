@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | My site</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a class="logo" href="index.html">My site</a>
+  </header>
+
+  <!-- MENU: é o mesmo bloco em todas as páginas.
+       Para criar uma página nova: copie um arquivo .html, adicione o link dela
+       aqui em TODAS as páginas, e coloque class="ativo" no link da página atual. -->
+  <nav class="menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="ativo">Projects</a></li>
+      <li><a href="ideas.html">Ideas</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="submenu">
+        <button type="button">Resources <span class="seta">&#9660;</span></button>
+        <ul>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="links.html">Useful links</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="conteudo">
+    <h1>Projects</h1>
+    <p>Projects that made it off the drawing board.</p>
+  </main>
+
+  <footer class="rodape">
+    <p>Made by me &middot; hosted on GitHub Pages</p>
+    <!-- Contador de visitas do serviço gratuito hits.sh: soma cada página aberta, em todas as páginas.
+         Para mudar a cor, troque o "555555" (cor em hexadecimal, sem o #). -->
+    <p><img src="https://hits.sh/rafleflex.github.io.svg?label=visits&amp;color=555555" alt="visit counter"></p>
+  </footer>
+
+</body>
+</html>
