@@ -58,29 +58,33 @@
         <fieldset>
           <legend>2. Prepare</legend>
           <div class="row">
-            <label for="sp-conc">Expected concentration (mM)</label>
+            <label for="sp-conc">Expected concentration</label>
             <input id="sp-conc" name="concentration" type="number" step="any" min="0" class="field-input">
+            <select name="concentration_unit" class="unit" aria-label="Concentration unit"><option value="1000">M</option><option value="1" selected>mM</option><option value="0.001">µM</option></select>
           </div>
           <div class="row">
-            <label for="sp-vol">Final volume (mL)</label>
+            <label for="sp-vol">Final volume</label>
             <input id="sp-vol" name="volume" type="number" step="any" min="0" class="field-input">
+            <select name="volume_unit" class="unit" aria-label="Volume unit"><option value="1000">L</option><option value="1" selected>mL</option><option value="0.001">µL</option></select>
           </div>
           <div class="row">
-            <span class="label">Required mass (mg)</span>
+            <span class="label">Required mass</span>
             <span class="field-output"><output id="required-mass">–</output></span>
-            <small id="required-mass-g"></small>
+            <select name="required_mass_unit" class="unit" aria-label="Mass unit"><option value="1000">g</option><option value="1" selected>mg</option><option value="0.001">µg</option></select>
           </div>
         </fieldset>
 
         <fieldset>
           <legend>3. Check</legend>
           <div class="row">
-            <label for="sp-mass">Weighed mass (mg)</label>
+            <label for="sp-mass">Weighed mass</label>
             <input id="sp-mass" name="weighed_mass" type="number" step="any" min="0" class="field-input">
+            <select name="weighed_mass_unit" class="unit" aria-label="Mass unit"><option value="1000">g</option><option value="1" selected>mg</option><option value="0.001">µg</option></select>
           </div>
           <div class="row">
-            <span class="label">Real concentration (mM)</span>
+            <span class="label">Real concentration</span>
             <span class="field-output"><output id="real-concentration">–</output></span>
+            <select name="real_concentration_unit" class="unit" aria-label="Concentration unit"><option value="1000">M</option><option value="1" selected>mM</option><option value="0.001">µM</option></select>
           </div>
           <div class="row">
             <span class="label">Deviation from expected</span>
@@ -94,6 +98,7 @@
         <summary>Formulas</summary>
         <p>Required mass (mg) = C (mM) × V (mL) × M (g/mol) ÷ 1000 ÷ (purity ÷ 100)</p>
         <p>Real concentration (mM) = m (mg) × (purity ÷ 100) × 1000 ÷ M (g/mol) ÷ V (mL)</p>
+        <p>Other units (M, µM, L, µL, g, µg) are converted to mM, mL and mg before calculating.</p>
         <p>M is the molar mass of the form you weigh, including water of hydration.</p>
       </details>
     </section>

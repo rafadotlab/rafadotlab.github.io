@@ -2,6 +2,9 @@
 //
 //   required mass (mg)       = C (mM) × V (mL) × M (g/mol) / 1000 / (purity / 100)
 //   real concentration (mM)  = m (mg) × (purity / 100) × 1000 / M (g/mol) / V (mL)
+//
+// Each unit <select> has as value the factor to the base unit (mM, mL or mg),
+// e.g. M = 1000 (1 M = 1000 mM), µL = 0.001 (1 µL = 0.001 mL).
 
 const SolutionCalc = {
   requiredMass(concentration_mM, volume_mL, molarMass, purityPct) {
@@ -29,9 +32,12 @@ const SolutionCalc = {
     const v = parseFloat(String(input.value).replace(",", "."));
     return Number.isFinite(v) ? v : NaN;
   };
-  const show = (id, value, digits) => {
-    out(id).textContent = Number.isFinite(value) ? value.toLocaleString(undefined, { maximumFractionDigits: digits }) : "–";
+  const show = (id, value) => {
+    out(id).textContent = Number.isFinite(value)
+      ? value.toLocaleString(undefined, { maximumSignificantDigits: 6 }) : "–";
   };
+  const factor = (unitSelect) => Number(unitSelect.value);
+  const clean = (v) => Number(v.toPrecision(10)); // avoids 0.025000000000000001
 
   function selectReagent() {
     const custom = f.reagent.value === CUSTOM;
@@ -45,8 +51,8 @@ const SolutionCalc = {
       out("reagent-formula").textContent = r.formula || "";
       f.molar_mass.value = r.molarMass;
       f.purity.value = r.purity || 100;
-      if (r.concentration) f.concentration.value = r.concentration;
-      if (r.volume) f.volume.value = r.volume;
+      if (r.concentration) f.concentration.value = clean(r.concentration / factor(f.concentration_unit));
+      if (r.volume) f.volume.value = clean(r.volume / factor(f.volume_unit));
     }
     f.weighed_mass.value = "";
     update();
@@ -54,15 +60,17 @@ const SolutionCalc = {
 
   function update() {
     const M = num(f.molar_mass), purity = num(f.purity);
-    const C = num(f.concentration), V = num(f.volume), m = num(f.weighed_mass);
+    // everything in mM, mL and mg
+    const C = num(f.concentration) * factor(f.concentration_unit);
+    const V = num(f.volume) * factor(f.volume_unit);
+    const m = num(f.weighed_mass) * factor(f.weighed_mass_unit);
     const valid = M > 0 && purity > 0 && purity <= 100 && V > 0;
 
     const required = valid && C >= 0 ? SolutionCalc.requiredMass(C, V, M, purity) : NaN;
-    show("required-mass", required, 4);
-    out("required-mass-g").textContent = Number.isFinite(required) ? `= ${(required / 1000).toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 4 })} g` : "";
+    show("required-mass", required / factor(f.required_mass_unit));
 
     const real = valid && m >= 0 && f.weighed_mass.value !== "" ? SolutionCalc.realConcentration(m, V, M, purity) : NaN;
-    show("real-concentration", real, 4);
+    show("real-concentration", real / factor(f.real_concentration_unit));
     const deviation = Number.isFinite(real) && C > 0 ? ((real - C) / C) * 100 : NaN;
     out("deviation").textContent = Number.isFinite(deviation)
       ? `${deviation >= 0 ? "+" : ""}${deviation.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %` : "–";
@@ -70,6 +78,17 @@ const SolutionCalc = {
 
     out("solution-error").textContent = valid || (f.molar_mass.value === "" && f.reagent.value === CUSTOM)
       ? "" : "Molar mass and volume must be positive, purity between 0 and 100 %.";
+  }
+
+  for (const [field, unit] of [["concentration", "concentration_unit"], ["volume", "volume_unit"],
+                                ["weighed_mass", "weighed_mass_unit"]]) {
+    f[unit].dataset.previous = f[unit].value;
+    f[unit].addEventListener("change", () => {
+      const v = num(f[field]);
+      if (Number.isFinite(v)) f[field].value = clean((v * Number(f[unit].dataset.previous)) / factor(f[unit]));
+      f[unit].dataset.previous = f[unit].value;
+      update();
+    });
   }
 
   f.reagent.addEventListener("change", selectReagent);

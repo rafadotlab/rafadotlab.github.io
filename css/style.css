@@ -109,3 +109,4 @@ body {
 .field-output { background: #e8f5e9; padding: 2px 10px; border-radius: 4px; font-weight: 600; min-width: 100px; }
 .warn { color: #c62828; }
 .calc .row[hidden] { display: none; }
+.calc select.unit { width: auto; padding: 4px; }
