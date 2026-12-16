@@ -199,3 +199,58 @@ a:hover { color: #cc0000; }
 .menu a:hover { color: #000; }
 .calc-index a { color: #0000cc; }
 .calc-index a:visited { color: #663399; }
+
+/* =========================================================
+   CALCULATOR LAYOUT
+   ========================================================= */
+/* the content column may shrink, so the page never scrolls sideways */
+body { grid-template-columns: 172px minmax(0, 1fr); }
+
+/* every row is an aligned grid: label | value | unit | extra */
+.calc .row {
+  display: grid;
+  grid-template-columns: 180px 140px 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 8px;
+  margin: 5px 0;
+}
+.calc .row > input,
+.calc .row > .field-output,
+.calc input[type="number"] { width: 100%; box-sizing: border-box; }
+.calc .row > .field-output { display: block; min-width: 0; padding: 3px 8px; }
+.calc .row > select.unit { justify-self: start; }
+
+/* compound: selector as wide as value + unit, chemical formula under it */
+.calc .row-compound select { grid-column: 2 / 4; width: 100%; }
+.calc .row-compound .formula { grid-column: 2 / 4; grid-row: 2; margin: -2px 0 0 2px; font-size: 14px; white-space: nowrap; }
+.calc .row-compound .formula:empty { display: none; }
+
+/* sections: a title with a thin line instead of a double box */
+.calc fieldset { border: none; border-top: 1px solid #c8c4b8; border-radius: 0; padding: 4px 0 2px; margin: 0 0 10px; min-width: 0; }
+.calc legend { padding: 0 8px 0 0; margin-left: 0; }
+.calc .error { min-height: 0; }
+.calc { padding-bottom: 8px; }
+
+/* Prepare and Check side by side (label above the value) */
+.calc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.calc-pair .row { grid-template-columns: minmax(0, 1fr) 80px; gap: 2px 6px; }
+.calc-pair .row > label, .calc-pair .row > .label { grid-column: 1 / -1; }
+
+/* trail at the top: Tools › Calculators › name */
+.breadcrumb { font-size: 13px; margin: 0 0 12px; }
+
+/* calculator list: same window with a green title bar as each calculator */
+.calc h1.panel-title {
+  margin: 0 -14px 10px; padding: 4px 10px; border: none;
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 14px; color: #fff;
+  background: linear-gradient(90deg, #1d5214, #a9d897);
+}
+#calc-home .calc-index ul { margin-bottom: 4px; }
+
+/* small screens: label above the value, sections one below the other */
+@media (max-width: 700px) {
+  .calc-pair { display: block; }
+  .calc .row { grid-template-columns: minmax(0, 1fr) 90px; }
+  .calc .row > label, .calc .row > .label { grid-column: 1 / -1; }
+  .calc .row-compound select, .calc .row-compound .formula { grid-column: 1 / -1; grid-row: auto; }
+}

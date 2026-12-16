@@ -25,11 +25,12 @@
   </nav>
 
   <main class="content">
-    <h1>Calculators</h1>
+    <!-- TRAIL: Tools › Calculators (› calculator name, filled in by js/calc-view.js) -->
+    <p class="breadcrumb" id="calc-back"><a href="tools.html">Tools</a> › <span id="calc-crumb-list">Calculators</span><span id="calc-crumb"></span></p>
     <!-- INDEX: shown when no calculator is chosen. One link per calculator.
          To add a calculator: add a line here with a link to its section id. -->
-    <div id="calc-home">
-    <p><a href="tools.html">← Tools</a></p>
+    <div class="calc" id="calc-home">
+    <h1 class="panel-title">Calculators</h1>
     <p>
       Formula calculators for the lab: solution preparation, electrochemistry
       (Randles–Ševčík and Cottrell equations) and geometry.
@@ -44,7 +45,6 @@
       </ul>
     </nav>
     </div>
-    <p id="calc-back" hidden><a href="#">← All calculators</a></p>
 
     <!-- SOLUTION PREPARATION: logic in js/solutions.js, reagent list in js/reagents.js -->
     <section class="calc" id="solution-preparation">
@@ -54,15 +54,15 @@
       <form id="solution-form" autocomplete="off">
         <fieldset>
           <legend>1. Reagent</legend>
-          <div class="row">
+          <div class="row row-compound">
             <label for="sp-reagent">Compound</label>
             <select id="sp-reagent" name="reagent" class="field-input"></select>
+            <span class="formula" id="reagent-formula"></span>
           </div>
           <div class="row" id="custom-name-row" hidden>
             <label for="sp-name">Name</label>
             <input id="sp-name" name="custom_name" class="field-input" placeholder="e.g. NaCl">
           </div>
-          <p class="formula" id="reagent-formula"></p>
           <div class="row">
             <label for="sp-mm">Molar mass (g/mol)</label>
             <input id="sp-mm" name="molar_mass" type="number" step="any" min="0" class="field-input">
@@ -73,6 +73,7 @@
           </div>
         </fieldset>
 
+        <div class="calc-pair">
         <fieldset>
           <legend>2. Prepare</legend>
           <div class="row">
@@ -109,6 +110,7 @@
             <span class="field-output"><output id="deviation">–</output></span>
           </div>
         </fieldset>
+        </div>
         <p class="error" id="solution-error" role="alert"></p>
       </form>
 

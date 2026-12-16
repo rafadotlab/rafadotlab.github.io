@@ -5,7 +5,6 @@
 
 (function () {
   const index = document.getElementById("calc-home");
-  const back = document.getElementById("calc-back");
   const sections = document.querySelectorAll("section.calc");
   const baseTitle = document.title;
 
@@ -16,7 +15,9 @@
 
     for (const s of sections) s.hidden = s !== chosen;
     index.hidden = !!chosen;
-    back.hidden = !chosen;
+    // trail: "Tools › Calculators" on the list, "Tools › Calculators › name" on a calculator
+    document.getElementById("calc-crumb-list").innerHTML = chosen ? '<a href="#">Calculators</a>' : "Calculators";
+    document.getElementById("calc-crumb").textContent = chosen ? " › " + chosen.querySelector("h2").textContent : "";
     document.title = chosen ? `${chosen.querySelector("h2").textContent} | ${baseTitle}` : baseTitle;
 
     // stay at the top of the page (the browser would scroll down to the #id)
