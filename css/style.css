@@ -109,3 +109,4 @@ body {
 .calc .row[hidden] { display: none; }
 .calc select.unit { width: auto; padding: 4px; }
 .calc input.computed { background: #e8f5e9; font-weight: 600; }
+.calc .equation { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 17px; margin: -6px 0 14px; color: #333; }
