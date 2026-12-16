@@ -102,7 +102,6 @@ body {
 .calc .formula { margin: 0 0 4px; color: #555; font-size: 15px; }
 .calc small { color: #666; }
 .calc .error { color: #c62828; min-height: 1.2em; margin: 0; }
-.calc details { font-size: 14px; color: #444; }
 
 /* input fields in yellow, results in green */
 .field-input { background: #fff8e1; }
