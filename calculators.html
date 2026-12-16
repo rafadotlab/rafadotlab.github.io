@@ -123,6 +123,48 @@
         <p class="error" id="circle-error" role="alert"></p>
       </form>
     </section>
+
+    <!-- RANDLES-SEVCIK: logic in js/randles-sevcik.js -->
+    <section class="calc" id="randles-sevcik">
+      <h2>Randles–Ševčík equation</h2>
+      <form id="rs-form" autocomplete="off">
+          <div class="row">
+            <label for="rs-area">Electrode surface area (A)</label>
+            <input id="rs-area" name="area" type="number" step="any" min="0" class="field-input">
+            <select name="area_unit" class="unit" aria-label="Area unit"><option value="0.01">mm²</option><option value="1" selected>cm²</option><option value="10000">m²</option></select>
+          </div>
+          <div class="row">
+            <label for="rs-concentration">Concentration (C⁰)</label>
+            <input id="rs-concentration" name="concentration" type="number" step="any" min="0" class="field-input">
+            <select name="concentration_unit" class="unit" aria-label="Concentration unit"><option value="1e-3">M</option><option value="1e-6" selected>mM</option><option value="1e-9">µM</option></select>
+          </div>
+          <div class="row">
+            <label for="rs-electrons">Electrons involved (n)</label>
+            <input id="rs-electrons" name="electrons" type="number" step="any" min="0" class="field-input" value="1">
+          </div>
+          <div class="row">
+            <label for="rs-scan_rate">Scan rate (v)</label>
+            <input id="rs-scan_rate" name="scan_rate" type="number" step="any" min="0" class="field-input">
+            <select name="scan_rate_unit" class="unit" aria-label="Scan rate unit"><option value="1">V/s</option><option value="0.001" selected>mV/s</option></select>
+          </div>
+          <div class="row">
+            <label for="rs-diffusion">Diffusion coefficient (D₀)</label>
+            <input id="rs-diffusion" name="diffusion" type="number" step="any" min="0" class="field-input">
+            <select name="diffusion_unit" class="unit" aria-label="Diffusion coefficient unit"><option value="1" selected>cm²/s</option><option value="10000">m²/s</option><option value="1e-8">µm²/s</option></select>
+          </div>
+          <div class="row">
+            <label for="rs-temperature">Temperature (T)</label>
+            <input id="rs-temperature" name="temperature" type="number" step="any" min="0" class="field-input" value="25">
+            <select name="temperature_unit" class="unit" aria-label="Temperature unit"><option value="C" selected>°C</option><option value="K">K</option></select>
+          </div>
+          <div class="row">
+            <label for="rs-current">Peak current (iₚ)</label>
+            <input id="rs-current" name="current" type="number" step="any" min="0" class="field-input">
+            <select name="current_unit" class="unit" aria-label="Peak current unit"><option value="1">A</option><option value="0.001">mA</option><option value="1e-6" selected>µA</option><option value="1e-9">nA</option></select>
+          </div>
+        <p class="error" id="rs-error" role="alert"></p>
+      </form>
+    </section>
   </main>
 
   <footer class="footer">
@@ -132,6 +174,7 @@
   <script src="js/reagents.js"></script>
   <script src="js/solutions.js"></script>
   <script src="js/circle.js"></script>
+  <script src="js/randles-sevcik.js"></script>
 
 </body>
 </html>

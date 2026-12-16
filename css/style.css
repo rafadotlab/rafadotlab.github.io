@@ -103,9 +103,9 @@ body {
 .calc small { color: #666; }
 .calc .error { color: #c62828; min-height: 1.2em; margin: 0; }
 
-/* input fields in yellow, results in green */
-.field-input { background: #fff8e1; }
+/* results in green */
 .field-output { background: #e8f5e9; padding: 2px 10px; border-radius: 4px; font-weight: 600; min-width: 100px; }
 .warn { color: #c62828; }
 .calc .row[hidden] { display: none; }
 .calc select.unit { width: auto; padding: 4px; }
+.calc input.computed { background: #e8f5e9; font-weight: 600; }
