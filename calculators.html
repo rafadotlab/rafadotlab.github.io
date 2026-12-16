@@ -129,8 +129,12 @@
     <!-- RANDLES-SEVCIK: logic in js/randles-sevcik.js -->
     <section class="calc" id="randles-sevcik">
       <h2>Randles–Ševčík equation</h2>
-      <p class="equation">i<sub>p</sub> = 0.4463 · n F A C<sup>0</sup> · √(n F v D<sub>0</sub> ÷ R T)</p>
+      <p class="equation" id="rs-equation">i<sub>p</sub> = 0.4463 · n F A C<sup>0</sup> · √(n F v D<sub>0</sub> ÷ R T)</p>
       <form id="rs-form" autocomplete="off">
+          <div class="mode" role="radiogroup" aria-label="Mode">
+            <label><input type="radio" name="mode" value="single" checked> <span>Single scan</span></label>
+            <label><input type="radio" name="mode" value="slope"> <span>Slope (i<sub>p</sub> vs v<sup>½</sup>)</span></label>
+          </div>
           <div class="row">
             <label for="rs-area">Electrode surface area (A)</label>
             <input id="rs-area" name="area" type="number" step="any" min="0" class="field-input">
@@ -164,6 +168,11 @@
             <label for="rs-current">Peak current (iₚ)</label>
             <input id="rs-current" name="current" type="number" step="any" min="0" class="field-input">
             <select name="current_unit" class="unit" aria-label="Peak current unit"><option value="1">A</option><option value="0.001">mA</option><option value="1e-6" selected>µA</option><option value="1e-9">nA</option></select>
+          </div>
+          <div class="row" hidden>
+            <label for="rs-slope">Slope (i<sub>p</sub> vs v<sup>½</sup>)</label>
+            <input id="rs-slope" name="slope" type="number" step="any" min="0" class="field-input">
+            <select name="slope_unit" class="unit" aria-label="Slope unit"><option value="1">A/(V/s)½</option><option value="0.001">mA/(V/s)½</option><option value="1e-6" selected>µA/(V/s)½</option><option value="1e-9">nA/(V/s)½</option></select>
           </div>
         <p class="error" id="rs-error" role="alert"></p>
       </form>

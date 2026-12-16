@@ -3,6 +3,10 @@
 //   iₚ = 0.4463 · n · F · A · C · √(n · F · v · D / (R · T))
 //
 // Fill in all values but one and the empty one is calculated (shown in green).
+//
+// Slope mode (scan rate studies, iₚ vs v½): slope = iₚ / √v, which is iₚ at v = 1 V/s,
+//   slope = 0.4463 · n · F · A · C · √(n · F · D / (R · T))
+// so the same formulas are used with v = 1 V/s and iₚ = slope (A/(V/s)½).
 // Internal units: A cm², C mol/cm³, v V/s, D cm²/s, T K, iₚ A.
 // Each unit <select> has as value the factor to the internal unit
 // (e.g. mM = 1e-6 mol/cm³, µA = 1e-6 A); temperature uses "C" or "K".
@@ -30,7 +34,16 @@
     electrons:     (x) => (x.current / (K * F * g(x.temperature) * x.area * x.concentration * Math.sqrt(x.scan_rate * x.diffusion))) ** (2 / 3),
     temperature:   (x) => F / (R * (x.current / (K * x.electrons ** 1.5 * F * x.area * x.concentration * Math.sqrt(x.scan_rate * x.diffusion))) ** 2),
   };
-  const NAMES = Object.keys(SOLVE);
+  const MODES = {
+    single: ["area", "concentration", "electrons", "scan_rate", "diffusion", "temperature", "current"],
+    slope:  ["area", "concentration", "electrons", "diffusion", "temperature", "slope"],
+  };
+  const EQUATIONS = {
+    single: "i<sub>p</sub> = 0.4463 · n F A C<sup>0</sup> · √(n F v D<sub>0</sub> ÷ R T)",
+    slope:  "i<sub>p</sub> / v<sup>½</sup> = 0.4463 · n F A C<sup>0</sup> · √(n F D<sub>0</sub> ÷ R T)",
+  };
+  let mode = "single";
+  let NAMES = MODES.single;
 
   let computed = null; // the field the calculator filled in
 
@@ -75,12 +88,24 @@
         return;
       }
     }
-    const result = SOLVE[target](x);
+    if (mode === "slope") { x.scan_rate = 1; x.current = x.slope; }
+    const result = SOLVE[target === "slope" ? "current" : target](x);
     setComputed(target);
     f[target].value = Number.isFinite(result) && result > 0 ? clean(fromBase(target, result)) : "";
   }
 
-  for (const name of NAMES) {
+  function setMode(newMode) {
+    if (computed) f[computed].value = "";
+    setComputed(null);
+    mode = newMode;
+    NAMES = MODES[mode];
+    for (const name of ["scan_rate", "current", "slope"]) f[name].closest(".row").hidden = !NAMES.includes(name);
+    document.getElementById("rs-equation").innerHTML = EQUATIONS[mode];
+    update();
+  }
+  for (const radio of form.querySelectorAll('input[name="mode"]')) radio.addEventListener("change", () => setMode(radio.value));
+
+  for (const name of [...MODES.single, "slope"]) {
     f[name].addEventListener("input", () => {
       if (name === computed) setComputed(null); // typing in it makes it an input value
       update();
