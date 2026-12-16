@@ -257,3 +257,9 @@ body { grid-template-columns: 172px minmax(0, 1fr); }
 
 /* open calculator: bold in the list */
 .calc-index a[aria-current="page"] { color: #000; font-weight: 700; text-decoration: none; }
+
+/* =========================================================
+   LOGO: "r." badge in the right corner of the header
+   ========================================================= */
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.site-header .badge { flex: none; display: block; }
