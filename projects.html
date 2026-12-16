@@ -31,7 +31,19 @@
     <h1>Projects</h1>
     <p>Personal projects, experiments and ideas.</p>
     <!-- PROJECTS: add one section per project (name, short description, link) -->
-    <p><em>Coming soon.</em></p>
+    <h2><a href="/particle-analyzer/">Particle analyzer</a></h2>
+    <p>
+      Counts and measures particles in SEM images (for example, gold nanoparticles on ITO):
+      number of particles, coverage, area, equivalent diameter and Feret diameter.
+      The image goes through crop, bilateral filter, threshold, splitting of touching particles and an area filter,
+      and each step shows the treated image, so the result can be checked along the way.
+      Results and images can be saved as CSV and PNG.
+    </p>
+    <ul>
+      <li><a href="/particle-analyzer/">Web app</a>: runs in your browser; your image is not uploaded anywhere.</li>
+      <li><a href="https://colab.research.google.com/github/rafadotlab/particle-analyzer/blob/main/notebook/particle_analyzer.ipynb">Colab notebook</a>: the same workflow, one cell per step.</li>
+      <li><a href="https://github.com/rafadotlab/particle-analyzer">Source code</a>: what each step does and why.</li>
+    </ul>
   </main>
 
   <footer class="footer">
