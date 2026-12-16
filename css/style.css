@@ -104,10 +104,8 @@ body {
 .calc .error { color: #c62828; min-height: 1.2em; margin: 0; }
 .calc details { font-size: 14px; color: #444; }
 
-/* colors as in the original spreadsheet: input fields and results */
+/* input fields in yellow, results in green */
 .field-input { background: #fff8e1; }
 .field-output { background: #e8f5e9; padding: 2px 10px; border-radius: 4px; font-weight: 600; min-width: 100px; }
-.legend { font-size: 13px; margin: 0 0 12px; }
-.legend span { padding: 2px 8px; border-radius: 4px; }
 .warn { color: #c62828; }
 .calc .row[hidden] { display: none; }
